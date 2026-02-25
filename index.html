@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Туруктуу өнүгүү – Тест (10 суроо)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+      color: #1a3c34;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+
+    .header {
+      background: #009688;
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 2.1rem;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      opacity: 0.9;
+    }
+
+    .quiz {
+      padding: 30px;
+    }
+
+    .question {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .question:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .q-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin: 0 0 14px 0;
+      color: #00695c;
+    }
+
+    .options label {
+      display: block;
+      padding: 14px 18px;
+      margin: 8px 0;
+      background: #f8f9fa;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.22s;
+      font-size: 1.03rem;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 12px;
+    }
+
+    .options label:hover {
+      background: #e0f2f1;
+      transform: translateX(6px);
+    }
+
+    .options input:checked + span {
+      font-weight: 600;
+      color: #00695c;
+    }
+
+    .result-btn {
+      display: block;
+      width: 220px;
+      margin: 40px auto 20px;
+      padding: 16px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: white;
+      background: #00796b;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .result-btn:hover {
+      background: #004d40;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,121,107,0.35);
+    }
+
+    #result {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 30px 0;
+      padding: 20px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .correct { background: #e8f5e9; color: #2e7d32; }
+    .medium   { background: #fff3e0; color: #ef6c00; }
+    .low      { background: #ffebee; color: #c62828; }
+
+    .answer-key {
+      margin-top: 40px;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 12px;
+      font-size: 0.98rem;
+    }
+
+    .answer-key h3 {
+      margin-top: 0;
+      color: #00695c;
+    }
+
+    .correct-answer {
+      color: #2e7d32;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Туруктуу өнүгүү</h1>
+    <p>10 суроодон турган тест</p>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <!-- Суроолорду JS аркылуу кошооруз -->
+  </div>
+
+  <button class="result-btn" onclick="checkAnswers()">Жыйынтыкты көрсөтүү</button>
+
+  <div id="result"></div>
+
+  <div class="answer-key" id="answerKey" style="display:none;">
+    <h3>Туура жооптор:</h3>
+    <ol>
+      <li>C) Азыркы муундун муктаждыктарын канааттандырып, келечек муундарга зыян келтирбөө</li>
+      <li>A) Экологиялык туруктуулукту жана ресурстарды сактоону</li>
+      <li>B) Эл аралык коомчулуктун жакынкы 15 жылдагы максаттары</li>
+      <li>B) Теңсиздик менен жакырчылыкты жоюу</li>
+      <li>B) Билимди, илимий изилдөөлөрдү жана технологияларды коомдун бардык тармактарына жеткирүү</li>
+      <li>A) Коомдун өнүгүшүнө салым кошууга</li>
+      <li>C) Эл аралык коомчулук тарабынан</li>
+      <li>C) Билимди, изилдөөлөрдү жана технологияларды коомдун өнүгүшүнө багыттайт</li>
+      <li>B) Узак мөөнөттүү туруктуу өнүгүүгө</li>
+      <li>C) Жаратылыш ресурстарын сарамжалсыз пайдалануу</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "1) Туруктуу өнүгүүнүн негизги максаты кайсы?",
+    options: [
+      "A) Табигый ресурстарды мүмкүн болушунча көп колдонуу",
+      "B) Азыркы муундун муктаждыктарын гана камсыз кылуу",
+      "C) Азыркы муундун муктаждыктарын канааттандырып, келечек муундарга зыян келтирбөө",
+      "D) Өндүрүштү көбөйтүү аркылуу экономиканы күчөтүү"
+    ],
+    correct: 2 // индекс 0-based → C = 2
+  },
+  {
+    q: "2) Туруктуу өнүгүү эмнени камсыз кылууга багытталган?",
+    options: [
+      "A) Экологиялык туруктуулукту жана ресурстарды сактоону",
+      "B) Жаратылыш байлыктарын толук пайдаланууну",
+      "C) Калктын санын көбөйтүүнү",
+      "D) Техникалык өнүгүүнү гана"
+    ],
+    correct: 0
+  },
+  {
+    q: "3) ТӨМ деген эмне?",
+    options: [
+      "A) Бир өлкөнүн ички программасы",
+      "B) Эл аралык коомчулуктун жакынкы 15 жылдагы максаттары",
+      "C) Экономиканы гана өнүктүрүү планы",
+      "D) Билим берүү тармагындагы реформа"
+    ],
+    correct: 1
+  },
+  {
+    q: "4) ТӨМдүн негизги багыты кайсы?",
+    options: [
+      "A) Өндүрүштү көбөйтүү",
+      "B) Теңсиздик менен жакырчылыкты жоюу",
+      "C) Табигый ресурстарды көбөйтүү",
+      "D) Калктын санын көбөйтүү"
+    ],
+    correct: 1
+  },
+  {
+    q: "5) Илимдин туруктуу өнүгүүсү деген эмне?",
+    options: [
+      "A) Илимди бир гана билим берүү тармагында колдонуу",
+      "B) Билимди, илимий изилдөөлөрдү жана технологияларды коомдун бардык тармактарына жеткирүү",
+      "C) Технологияны гана өнүктүрүү",
+      "D) Илимий иштерди токтотуу"
+    ],
+    correct: 1
+  },
+  {
+    q: "6) Илимдин туруктуу өнүгүүсү эмнеге багытталат?",
+    options: [
+      "A) Коомдун өнүгүшүнө салым кошууга",
+      "B) Изилдөөлөрдү жашырууга",
+      "C) Бир тармакты гана өнүктүрүүгө",
+      "D) Технологияны чектөөгө"
+    ],
+    correct: 0
+  },
+  {
+    q: "7) Туруктуу өнүгүүнүн максаттары ким тарабынан кабыл алынган?",
+    options: [
+      "A) Бир өлкө тарабынан",
+      "B) Жеке уюмдар тарабынан",
+      "C) Эл аралык коомчулук тарабынан",
+      "D) Жеке ишкерлер тарабынан"
+    ],
+    correct: 2
+  },
+  {
+    q: "8) Илим туруктуу өнүгүүдө кандай роль ойнойт?",
+    options: [
+      "A) Коомдон обочо иш алып барат",
+      "B) Өнүгүүгө таасир этпейт",
+      "C) Билимди, изилдөөлөрдү жана технологияларды коомдун өнүгүшүнө багыттайт",
+      "D) Бир тармакта гана колдонулат"
+    ],
+    correct: 2
+  },
+  {
+    q: "9) Туруктуу өнүгүүнүн максаттары эмнеге багытталган?",
+    options: [
+      "A) Кыска мөөнөттүү пайда табууга",
+      "B) Узак мөөнөттүү туруктуу өнүгүүгө",
+      "C) Бир тармакты гана өнүктүрүүгө",
+      "D) Табигый байлыктарды көбүрөөк пайдаланууга"
+    ],
+    correct: 1
+  },
+  {
+    q: "10) Кайсы аракет туруктуу өнүгүүнүн принциптерине каршы келет?",
+    options: [
+      "A) Энергияны үнөмдөө",
+      "B) Калдыктарды кайра иштетүү",
+      "C) Жаратылыш ресурстарын сарамжалсыз пайдалануу",
+      "D) Билим берүүнү өнүктүрүү"
+    ],
+    correct: 2
+  }
+];
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((q, index) => {
+  let html = `<div class="question">
+    <p class="q-title">${q.q}</p>
+    <div class="options">`;
+
+  q.options.forEach((opt, i) => {
+    html += `
+      <label>
+        <input type="radio" name="q${index}" value="${i}">
+        <span>${opt}</span>
+      </label>`;
+  });
+
+  html += `</div></div>`;
+  quizDiv.innerHTML += html;
+});
+
+function checkAnswers() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if (selected && parseInt(selected.value) === q.correct) {
+      score++;
+    }
+  });
+
+  const percent = Math.round((score / questions.length) * 100);
+  let message = "";
+  let className = "";
+
+  if (percent >= 85) {
+    message = `Мыкты! ${score}/${questions.length} туура (${percent}%)`;
+    className = "correct";
+  } else if (percent >= 60) {
+    message = `Жакшы! ${score}/${questions.length} туура (${percent}%)`;
+    className = "medium";
+  } else {
+    message = `Кайра окуңуз... ${score}/${questions.length} туура (${percent}%)`;
+    className = "low";
+  }
+
+  const resultDiv = document.getElementById("result");
+  resultDiv.textContent = message;
+  resultDiv.className = className;
+  resultDiv.style.display = "block";
+
+  document.getElementById("answerKey").style.display = "block";
+
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
